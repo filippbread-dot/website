@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный блог</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">📝 Мой Блог</a>
+            <nav class="nav">
+                <a href="#posts">Записи</a>
+                <a href="#create" class="btn-create" id="createBtn" style="display:none;">+ Создать</a>
+                <a href="#login" id="loginBtn">Вход</a>
+                <a href="#register" id="registerBtn">Регистрация</a>
+                <a href="#profile" id="profileBtn" style="display:none;">Профиль</a>
+                <a href="#" id="logoutBtn" style="display:none;">Выход</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main">
+        <div class="container">
+            <!-- Уведомления -->
+            <div id="notifications" class="notifications"></div>
+
+            <!-- Форма регистрации -->
+            <section id="registerSection" class="section auth-section" style="display:none;">
+                <h2>Регистрация</h2>
+                <form id="registerForm" class="form">
+                    <input type="text" id="regUsername" placeholder="Имя пользователя" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Пароль" required>
+                    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                </form>
+            </section>
+
+            <!-- Форма входа -->
+            <section id="loginSection" class="section auth-section" style="display:none;">
+                <h2>Вход</h2>
+                <form id="loginForm" class="form">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                </form>
+            </section>
+
+            <!-- Профиль пользователя -->
+            <section id="profileSection" class="section" style="display:none;">
+                <h2>Профиль</h2>
+                <div id="profileInfo" class="profile-info"></div>
+            </section>
+
+            <!-- Создание записи -->
+            <section id="createSection" class="section" style="display:none;">
+                <h2>Создать запись</h2>
+                <form id="createForm" class="form">
+                    <input type="text" id="itemTitle" placeholder="Заголовок" required>
+                    <textarea id="itemContent" placeholder="Содержание записи" rows="6"></textarea>
+                    <input type="text" id="itemTags" placeholder="Теги (через запятую)">
+                    <button type="submit" class="btn btn-primary">Опубликовать</button>
+                </form>
+            </section>
+
+            <!-- Поиск -->
+            <section class="section search-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск записей...">
+                    <button id="searchBtn" class="btn btn-secondary">Найти</button>
+                    <button id="clearSearchBtn" class="btn btn-secondary">Сброс</button>
+                </div>
+            </section>
+
+            <!-- Список записей -->
+            <section id="postsSection" class="section">
+                <h2>Записи</h2>
+                <div id="postsList" class="posts-list">
+                    <p class="loading">Загрузка записей...</p>
+                </div>
+                <div id="pagination" class="pagination"></div>
+            </section>
+
+            <!-- Просмотр записи -->
+            <section id="viewPostSection" class="section" style="display:none;">
+                <button id="backToPosts" class="btn btn-secondary">← Назад к записям</button>
+                <div id="postDetail" class="post-detail"></div>
+                <div id="commentsSection" class="comments-section">
+                    <h3>Комментарии</h3>
+                    <div id="commentsList" class="comments-list"></div>
+                    <form id="commentForm" class="form" style="display:none;">
+                        <textarea id="commentContent" placeholder="Ваш комментарий" rows="3" required></textarea>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Личный блог. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="src/api/api.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>
